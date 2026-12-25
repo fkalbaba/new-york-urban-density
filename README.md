@@ -68,6 +68,30 @@ Both notebooks use relative paths, so they must be run from inside the `notebook
 - **Screening:** five neighbourhoods have three or more flags: two in Queens, one in Brooklyn and two in Staten Island. All of them have below-median density.
 - **Low counts do not mean low need:** Stuyvesant Town-Peter Cooper Village has about 22,500 residents and no services within its boundary, yet its residents live about 356 metres from the nearest school and 362 metres from the nearest park on average. The flags measure supply and distance, not deprivation.
 
+## Figures
+
+![Population density across residential neighbourhoods](figures/01_density_histogram.png)
+*Distribution of population density across the 197 residential neighbourhoods.*
+
+![Density map](figures/02_density_map.png)
+*Neighbourhoods grouped into five density classes by quintile.*
+
+![Density by borough](figures/03_density_by_borough.png)
+*Density distribution within each borough.*
+
+![Services by borough](figures/04_services_by_borough.png)
+*Number of services of each type in each borough.*
+
+![Correlation heatmap](figures/05_correlation.png)
+*Spearman correlations between density, service counts and distances.*
+
+![Screening map](figures/06_screening_map.png)
+*Neighbourhoods coloured by number of service flags; the five with three or more flags are labelled.*
+
+![Neighbourhood types](figures/07_neighbourhood_types.png)
+*Three neighbourhood types from K-Means clustering.*
+
+
 ## Limitations
 
 - **Straight-line distance:** distances are measured as the crow flies, not by road, transit or walking time.
