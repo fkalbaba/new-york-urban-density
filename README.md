@@ -58,3 +58,21 @@ Then run the notebooks in this order:
 2. `notebook/02_analysis.ipynb`: reads `clean-data/`, runs the analysis and saves the charts to `figures/`.
 
 Both notebooks use relative paths, so they must be run from inside the `notebook/` folder or opened in VS Code with the workspace root set to this project.
+
+## Key findings
+
+- **Density varies widely:** the median neighbourhood has about 16,600 residents per km², and the densest, Upper East Side-Yorkville, has about 66,300. Manhattan's average density is roughly nine times that of Staten Island.
+- **Most residents live close to services:** 71.8% of residents live within 800 metres of a library, and the shares for schools (96.7%), parks (74.4%), health sites (83.2%) and fire stations (66.9%) are also high.
+- **Density and distance are strongly linked:** neighbourhoods with higher density have shorter average distances to services (Spearman ρ = −0.78). The link between density and the number of services per resident is very weak (ρ = 0.05), which suggests services are spread in proportion to population rather than concentrated where people are densest.
+- **Three neighbourhood types:** K-Means separates the neighbourhoods into three groups: dense and well supplied (76 neighbourhoods, about 3.3 million residents), low-density and distant from services (50 neighbourhoods, about 1.7 million), and dense with low supply (71 neighbourhoods, about 3.8 million).
+- **Screening:** five neighbourhoods have three or more flags: two in Queens, one in Brooklyn and two in Staten Island. All of them have below-median density.
+- **Low counts do not mean low need:** Stuyvesant Town-Peter Cooper Village has about 22,500 residents and no services within its boundary, yet its residents live about 356 metres from the nearest school and 362 metres from the nearest park on average. The flags measure supply and distance, not deprivation.
+
+## Limitations
+
+- **Straight-line distance:** distances are measured as the crow flies, not by road, transit or walking time.
+- **No quality or capacity:** the analysis counts facilities but does not measure their size, quality, opening hours or waiting times.
+- **Parks are points:** each park is treated as one location, so large parks are not measured by their area or entrances.
+- **Census 2020:** population figures are from 2020 and do not reflect later changes.
+- **Relative flags:** flags compare neighbourhoods with each other and do not show absolute shortages.
+- **Overlapping clusters:** silhouette scores are around 0.35, so cluster boundaries are approximate.
