@@ -32,3 +32,29 @@ The raw files are kept unchanged in `raw-data/`. All cleaning happens in `notebo
 - **Non-service record:** one NYCHA community centre record that was labelled as a school is removed.
 
 The final dataset contains 3,310 services: 1,520 schools, 899 health sites, 450 parks, 222 libraries and 219 fire stations.
+
+## Methods
+
+1. **Density:** population divided by land area in square kilometres, using the NTA `shape_area` field converted to km².
+2. **Service supply:** the number of each service type in each neighbourhood, and the number per 10,000 residents.
+3. **Distance to services:** for each census tract, the straight-line distance (in metres, using the UTM 18N projection) to the nearest service of each type. Tract distances are then averaged for each neighbourhood, weighted by population. The share of residents living within 800 metres of a service is also reported.
+4. **Correlation:** Spearman rank correlation between density, service counts and distances, because the relationships are not linear.
+5. **Clustering:** K-Means on log-transformed density, services per 10,000 residents and distance, scaled before clustering. The number of clusters was chosen with silhouette scores for k = 2 to 7; k = 3 was chosen because it is easier to interpret.
+6. **Screening:** neighbourhoods that fall in the least-served quarter and the farthest quarter for a service are flagged. Flags are relative to the rest of the city.
+
+## How to run
+
+Requirements: Python 3.14 (or a recent Python 3 version) and the packages in `requirements.txt`.
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # on Windows
+pip install -r requirements.txt
+```
+
+Then run the notebooks in this order:
+
+1. `notebook/01_cleaning.ipynb`: reads the files in `raw-data/`, cleans them and writes `clean-data/`.
+2. `notebook/02_analysis.ipynb`: reads `clean-data/`, runs the analysis and saves the charts to `figures/`.
+
+Both notebooks use relative paths, so they must be run from inside the `notebook/` folder or opened in VS Code with the workspace root set to this project.
